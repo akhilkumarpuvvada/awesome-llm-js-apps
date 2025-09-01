@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>📰 ➡️ 🎙️ Blog to Podcast</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <h1>📰 ➡️ 🎙️ Blog to Podcast</h1>
+    <form action="/generate" method="POST">
+      <label>Enter Blog URL:</label>
+      <input type="text" name="blogUrl" required />
+      <button type="submit">Generate Podcast</button>
+    </form>
+
+    <% if (error) { %>
+    <p style="color:red"><%= error %></p>
+    <% } %>
+
+    <% if (audioFile) { %>
+    <h2>✅ Podcast Generated</h2>
+    <audio controls>
+      <source src="<%= audioFile %>" type="audio/mp3" />
+      Your browser does not support the audio element.
+    </audio>
+    <br />
+    <a href="<%= audioFile %>" download="podcast.mp3">Download Podcast</a>
+    <% } %>
+  </body>
+</html>
