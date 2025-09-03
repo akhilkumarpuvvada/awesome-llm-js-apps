@@ -41,7 +41,6 @@ app.post("/generate", async (req, res) => {
     );
 
     const blogContent = scrapeResponse.data?.data?.content || "";
-    console.log(blogContent, "akh")
     if (!blogContent) throw new Error("No content scraped from blog.");
 
     const summaryResponse = await openai.chat.completions.create({

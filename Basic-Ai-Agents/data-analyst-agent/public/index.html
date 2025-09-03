@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Data Analyst Agent</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, button, textarea { margin: 8px 0; padding: 8px; width: 100%; }
+    #result { white-space: pre-wrap; background: #f9f9f9; padding: 10px; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>📊 Data Analyst Agent</h1>
+
+  <!-- Upload form -->
+  <h3>Upload CSV or Excel</h3>
+  <form id="uploadForm">
+    <input type="file" name="file" id="fileInput" required />
+    <button type="submit">Upload</button>
+  </form>
+  <p id="uploadMsg"></p>
+
+  <!-- Query form -->
+  <h3>Ask a Question</h3>
+  <textarea id="question" rows="3" placeholder="e.g., What is the average salary per department?"></textarea>
+  <button id="askBtn">Ask</button>
+
+  <h3>Result:</h3>
+  <div id="result"></div>
+
+  <script>
+    // Upload file
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData();
+      const file = document.getElementById("fileInput").files[0];
+      formData.append("file", file);
+
+      const res = await fetch("/upload", {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json();
+      document.getElementById("uploadMsg").innerText = data.message || data.error;
+    });
+
+    // Ask query
+    document.getElementById("askBtn").addEventListener("click", async () => {
+      const question = document.getElementById("question").value;
+      const res = await fetch("/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question })
+      });
+      const data = await res.json();
+      document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>
