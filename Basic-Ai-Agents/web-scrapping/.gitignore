@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+
+# Audio files
+audio/
+*.mp3
+
+# OS junk
+.DS_Store
+Thumbs.db
